@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { createContext, useContext, useMemo, useState } from "react";
+import { createContext, useContext, useMemo, useState, type ReactNode } from "react";
 
 import { authService, type AuthResponse } from "../services/auth";
 import type { User } from "../types";
@@ -14,7 +14,7 @@ type AuthContextValue = {
 
 const AuthContext = createContext<AuthContextValue | undefined>(undefined);
 
-export function AuthProvider({ children }: { children: React.ReactNode }) {
+export function AuthProvider({ children }: { children: ReactNode }) {
   const [token, setToken] = useState(() => localStorage.getItem("projecthub_token"));
   const [user, setUser] = useState<User | null>(() => {
     const stored = localStorage.getItem("projecthub_user");
@@ -59,4 +59,3 @@ export function useAuth() {
   }
   return value;
 }
-

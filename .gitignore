@@ -11,4 +11,5 @@ build/
 .vite/
 coverage/
 *.log
-
+*.tsbuildinfo
+*.db
