@@ -15,7 +15,8 @@ class Settings(BaseSettings):
         default=1440, validation_alias="ACCESS_TOKEN_EXPIRE_MINUTES"
     )
     cors_origins: str = Field(
-        default="http://localhost:5173", validation_alias="CORS_ORIGINS"
+        default="http://localhost:5173,http://127.0.0.1:5173",
+        validation_alias="CORS_ORIGINS",
     )
 
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
@@ -28,4 +29,3 @@ class Settings(BaseSettings):
 @lru_cache
 def get_settings() -> Settings:
     return Settings()
-
